@@ -1,6 +1,7 @@
 import os
 import requests 
 API_KEY = os.environ.get("RESTCOUNTRIES_API_KEY")
+print (API_KEY)
 
 if not API_KEY:
     print("No API key found. Set RESTCOUNTRIES_API_KEY and try again.")
@@ -8,11 +9,22 @@ if not API_KEY:
 
 url = "https://api.restcountries.com/countries/v5?response_fields=names.common,capitals,region,population"
 headers = {"Authorization": f"Bearer {API_KEY}"}  
-response = requests.get(url, headers=headers)  
+
+try:
+    response = requests.get(url, headers=headers)
+
+    if response.status_code != 200:
+        print(f"Error: API returned status code {response.status_code}")
+        exit()
+
+except requests.exceptions.RequestException as e:
+    print(f"Error: Could not reach the server. {e}")
+    exit()
 
 data = response.json()
 
 countries = data["data"]["objects"]
+
 # print(countries)
 clean_data = []
 
