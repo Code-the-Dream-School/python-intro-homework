@@ -11,7 +11,7 @@ records = []
 with open("/Users/melaniesutton/Documents/CodeTheDream/python-intro-homework/week-7/data/expenses.csv", 'r') as file:
     reader = csv.DictReader(file)
     for row in reader:
-        records.appcdend(row)
+        records.append(row)
 
 for item in records:
     item['amount'] = float(item['amount'])
