@@ -1,7 +1,12 @@
-# Python Intro Course Dependencies
+# Python Intro homework dependencies
+# Tested with Python 3.12
+#
+# The starter files in this repo use only the Python standard library
+# (csv, json, etc.). The packages below are tools you install for the course.
+# If a later assignment needs another package, add it below, one per line.
+#
+# Install with (virtual environment active, from the top of this repo):
+#   pip install -r requirements.txt
 
-# API Requests (Week 9, 10, 11)
-requests>=2.31.0
-
-# Data Visualization (Week 11 - Option A)
-matplotlib>=3.7.0
+# Testing (Week 8 onward)
+pytest==8.3.4
