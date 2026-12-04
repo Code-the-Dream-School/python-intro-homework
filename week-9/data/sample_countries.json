@@ -1,0 +1,173 @@
+{
+  "data": {
+    "objects": [
+      {
+        "names": {
+          "common": "Germany",
+          "official": "Federal Republic of Germany"
+        },
+        "capitals": [
+          {
+            "name": "Berlin"
+          }
+        ],
+        "region": "Europe",
+        "population": 83240525
+      },
+      {
+        "names": {
+          "common": "Japan",
+          "official": "Japan"
+        },
+        "capitals": [
+          {
+            "name": "Tokyo"
+          }
+        ],
+        "region": "Asia",
+        "population": 125681593
+      },
+      {
+        "names": {
+          "common": "Brazil",
+          "official": "Federative Republic of Brazil"
+        },
+        "capitals": [
+          {
+            "name": "Brasília"
+          }
+        ],
+        "region": "Americas",
+        "population": 212559409
+      },
+      {
+        "names": {
+          "common": "Nigeria",
+          "official": "Federal Republic of Nigeria"
+        },
+        "capitals": [
+          {
+            "name": "Abuja"
+          }
+        ],
+        "region": "Africa",
+        "population": 206139587
+      },
+      {
+        "names": {
+          "common": "Canada",
+          "official": "Canada"
+        },
+        "capitals": [
+          {
+            "name": "Ottawa"
+          }
+        ],
+        "region": "Americas",
+        "population": 38005238
+      },
+      {
+        "names": {
+          "common": "India",
+          "official": "Republic of India"
+        },
+        "capitals": [
+          {
+            "name": "New Delhi"
+          }
+        ],
+        "region": "Asia",
+        "population": 1380004385
+      },
+      {
+        "names": {
+          "common": "France",
+          "official": "French Republic"
+        },
+        "capitals": [
+          {
+            "name": "Paris"
+          }
+        ],
+        "region": "Europe",
+        "population": 67391582
+      },
+      {
+        "names": {
+          "common": "Kenya",
+          "official": "Republic of Kenya"
+        },
+        "capitals": [
+          {
+            "name": "Nairobi"
+          }
+        ],
+        "region": "Africa",
+        "population": 53771300
+      },
+      {
+        "names": {
+          "common": "Antarctica",
+          "official": "Antarctica"
+        },
+        "capitals": [],
+        "region": "Antarctic",
+        "population": 1000
+      },
+      {
+        "names": {
+          "common": "Australia",
+          "official": "Commonwealth of Australia"
+        },
+        "capitals": [
+          {
+            "name": "Canberra"
+          }
+        ],
+        "region": "Oceania",
+        "population": 25687041
+      },
+      {
+        "names": {
+          "common": "Mexico",
+          "official": "United Mexican States"
+        },
+        "capitals": [
+          {
+            "name": "Mexico City"
+          }
+        ],
+        "region": "Americas",
+        "population": 128932753
+      },
+      {
+        "names": {
+          "common": "Bouvet Island",
+          "official": "Bouvet Island"
+        },
+        "region": "Antarctic",
+        "population": 0
+      },
+      {
+        "names": {
+          "common": "South Korea",
+          "official": "Republic of Korea"
+        },
+        "capitals": [
+          {
+            "name": "Seoul"
+          }
+        ],
+        "region": "Asia",
+        "population": 51780579
+      }
+    ],
+    "meta": {
+      "total": 13,
+      "count": 13,
+      "limit": 25,
+      "offset": 0,
+      "more": false
+    }
+  }
+}
