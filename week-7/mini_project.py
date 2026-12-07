@@ -2,6 +2,11 @@ import os
 import csv
 from datetime import date
 
+if os.path.exists("/Users/melaniesutton/Documents/CodeTheDream/python-intro-homework/week-7/data/expenses.csv"):
+    print("expenses.csv found.")
+else:
+    print("expenses.csv not found.")
+
 with open("/Users/melaniesutton/Documents/CodeTheDream/python-intro-homework/week-7/data/expenses.csv", 'r') as file:
     reader = csv.DictReader(file)
     for row in reader:
@@ -16,11 +21,6 @@ with open("/Users/melaniesutton/Documents/CodeTheDream/python-intro-homework/wee
 for item in records:
     item['amount'] = float(item['amount'])
 
-if os.path.exists("/Users/melaniesutton/Documents/CodeTheDream/python-intro-homework/week-7/data/expenses.csv"):
-    print("expenses.csv found.")
-else:
-    print("expenses.csv not found.")
-
 food = [item for item in records if item['category'] == 'Food']
 print("This is food.", food)
 
@@ -34,7 +34,6 @@ today = date.today().strftime("%B %d, %Y")
 #write in the file
 with open("food_report.txt", "w") as report:
     report.write(f"Food Expense Report — generated {today}\n")
-    print("We are here")
 
     for item in food:
         report.write(
@@ -45,6 +44,6 @@ with open("food_report.txt", "w") as report:
 
 from datetime import datetime
 now = datetime.now()
-#print(now.strftime("Food Expense Report - generated %B %d, %Y"))  
-print("Current working directory:", os.getcwd())
-print("Report location:", os.path.abspath("food_report.txt"))
+print(now.strftime("Food Expense Report - generated %B %d, %Y"))  
+#print("Current working directory:", os.getcwd())
+#print("Report location:", os.path.abspath("food_report.txt"))

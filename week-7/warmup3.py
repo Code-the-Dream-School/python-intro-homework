@@ -6,4 +6,7 @@ if os.path.exists("/Users/melaniesutton/Documents/CodeTheDream/python-intro-home
     print("expenses.csv found.")
 else:
     print("expenses.csv not found.")
-    
+
+# Build path
+path = os.path.join("...", "data", "expenses.csv")
+print(path)
