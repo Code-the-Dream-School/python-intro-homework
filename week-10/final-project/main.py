@@ -5,8 +5,9 @@ import requests
 API_URL = "https://api.restcountries.com/countries/v5?response_fields=names.common,capitals,region,population"
 
 
+
 def fetch_data():
-    """Fetch country data from the REST Countries API."""
+    """Fetch all country data from the REST Countries API."""
     api_key = os.getenv("RESTCOUNTRIES_API_KEY")
 
     if not api_key:
@@ -17,10 +18,32 @@ def fetch_data():
         "Authorization": f"Bearer {api_key}"
     }
 
+    all_countries = []
+    offset = 0
+
     try:
-        response = requests.get(API_URL, headers=headers, timeout=10)
-        response.raise_for_status()
-        return response.json()
+        while True:
+            response = requests.get(
+                API_URL,
+                headers=headers,
+                params={"limit": 100, "offset": offset},
+                timeout=10
+            )
+            response.raise_for_status()
+            page = response.json()
+
+            page_data = page.get("data", {})
+            countries = page_data.get("objects", [])
+            all_countries.extend(countries)
+
+            meta = page_data.get("meta", {})
+
+            if not meta.get("more", False):
+                break
+
+            offset += meta.get("count", len(countries))
+
+        return {"data": {"objects": all_countries}}
 
     except requests.exceptions.RequestException as error:
         print(f"Error fetching country data: {error}")
