@@ -7,7 +7,7 @@ BASE_URL = "https://api.restcountries.com/countries/v5"
 
 
 def fetch_countries():
-    """Connect to the API and retrieve raw country records."""
+    """Connect to the API and retrieve country records."""
 
     api_key = os.environ.get("RESTCOUNTRIES_API_KEY")
 
@@ -41,7 +41,7 @@ def fetch_countries():
             if not country_list:
                 break
 
-            countries.extend(country_list)
+            countries.extend(parse_countries(country_list))
             offset += len(country_list)
 
             if not meta.get("more", False):
@@ -57,12 +57,45 @@ def fetch_countries():
     return []
 
 
+def parse_countries(country_list):
+    """Extract relevant information into dictionaries."""
+
+    countries = []
+
+    for country in country_list:
+        names = country.get("names") or {}
+        common_name = names.get("common", "Unknown")
+
+        capitals = country.get("capitals") or []
+
+        capital = "N/A"
+        if capitals and isinstance(capitals[0], dict):
+            capital = capitals[0].get("name", "N/A")
+
+        area_data = country.get("area") or {}
+
+        if not isinstance(area_data, dict):
+            area_data = {}
+
+        countries.append({
+            "name": common_name,
+            "capital": capital,
+            "region": country.get("region") or "Unknown",
+            "population": country.get("population") or 0,
+            "area": area_data.get("kilometers") or 0
+        })
+
+    return countries
+
+
 if __name__ == "__main__":
     print("Connecting to REST Countries API...")
 
     countries = fetch_countries()
 
     if countries:
-        print(f"Successfully retrieved {len(countries)} country records.")
+        print(f"Successfully loaded {len(countries)} country records.")
+        print("\nFirst country record:")
+        print(countries[0])
     else:
-        print("Could not retrieve country data.")
+        print("Could not load country data.")
