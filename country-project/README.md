@@ -56,3 +56,23 @@ python main.py
 ```
 
 Follow the interactive menu to explore country information.
+
+## Visualization
+
+### Top 10 Most Populated Countries
+
+**Question:** Which 10 countries have the largest populations, and how do their populations compare?
+
+The project uses Matplotlib to create a horizontal bar chart displaying the 10 most populated countries based on data retrieved from the REST Countries API.
+
+**Main takeaway:** India and China have the largest populations by a substantial margin, each exceeding 1.4 billion people. The United States ranks third, with a population considerably smaller than either country. The chart makes these differences easy to compare visually.
+
+**Why a horizontal bar chart?**
+
+A horizontal bar chart is appropriate for this comparison because it makes differences in population easy to identify. Country names are also easier to read along the vertical axis, particularly when displaying multiple countries.
+
+The chart includes descriptive axis labels, a title, and population values expressed in millions for readability.
+
+The visualization is automatically generated when Country Explorer successfully retrieves country data and is saved as:
+
+`top_10_populated_countries.png`

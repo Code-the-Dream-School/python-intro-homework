@@ -1,6 +1,7 @@
 
 import os
 import requests
+import matplotlib.pyplot as plt
 
 
 BASE_URL = "https://api.restcountries.com/countries/v5"
@@ -171,6 +172,54 @@ def show_most_populated(countries):
     print(f"Population: {largest['population']:,}")
     print(f"Capital: {largest['capital']}")
 
+def create_population_chart(countries):
+    """Create a chart showing the 10 most populated countries."""
+
+    if not countries:
+        print("No country data available for visualization.")
+        return
+
+    # Sort countries by population, largest first
+    top_countries = sorted(
+        countries,
+        key=lambda country: country["population"],
+        reverse=True
+    )[:10]
+
+    # Reverse the lists so the largest appears at the top
+    top_countries.reverse()
+
+    names = [country["name"] for country in top_countries]
+    populations = [
+        country["population"] for country in top_countries
+    ]
+
+    # Create the horizontal bar chart
+    plt.figure(figsize=(10, 6))
+
+    plt.barh(names, populations)
+
+    plt.xlabel("Population (people)")
+    plt.ylabel("Country")
+    plt.title("Top 10 Most Populated Countries")
+
+    # Make population tick labels easier to read
+    plt.gca().xaxis.set_major_formatter(
+        plt.FuncFormatter(lambda value, position: f"{value / 1_000_000:.0f}M")
+    )
+
+    plt.tight_layout()
+
+    # Save the chart as a PNG file
+    plt.savefig(
+        "top_10_populated_countries.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+
+    plt.close()
+
+    print("Population chart saved successfully.")
 
 def compare_countries(countries):
     """Compare two countries by name."""
@@ -236,6 +285,8 @@ def main():
         return
 
     print(f"Successfully loaded {len(countries)} country records.")
+
+    create_population_chart(countries)
 
     while True:
         show_menu()
