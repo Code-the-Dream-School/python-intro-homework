@@ -1,8 +1,13 @@
 import csv
 import logging
 import os
+import sys
+from collections.abc import Mapping
 from logging import Logger
 from pathlib import Path
+from typing import Any
+
+import requests
 
 logger: Logger = logging.getLogger(name=__name__)
 
@@ -253,3 +258,53 @@ def stringput_to_path(stringput: str) -> str:
     path: str = os.path.join(".", "week-8", "data", stringput)
     logger.debug(msg=f"Generated path: {path}.")
     return path
+
+
+# region requests
+
+
+def try_get(
+    url: str | bytes,
+    params: Mapping[str, Any] | None = None,
+    headers: dict[str, str] | None = None,
+) -> requests.Response | None:
+    """wraps resquests.get() inside try_except and returns the response unmodified
+
+        Args:
+            url (str | bytes): url as a string. e.x. bobo: str = "https://yobobobobobobo.com"
+            params (_t.UriType): parameters as a dict. Example:
+            params: dict[str, float | bool] = {
+                "latitude": 52.52,
+                "longitude": 13.41,
+                "current_weather": True,
+    }
+
+        Returns:
+            requests.Response: returns the output of get() without modification
+    """
+    try:
+        response = requests.get(url=url, params=params, headers=headers)
+        response.raise_for_status()
+        return response
+    except requests.exceptions.RequestException as e:
+        print(f"HTTPerror when trying to connect to {url}.\nError:\n{e}")
+        return None
+
+
+# endregion requests
+
+
+# region API
+def api_rc() -> str:
+    """Attempts to pull the environment RESTCOUNTRIES_API_KEY and fails hard if not found"""
+    API_KEY = os.environ.get("RESTCOUNTRIES_API_KEY")
+
+    if not API_KEY:
+        print("No API key found. Set RESTCOUNTRIES_API_KEY and try again.")
+        sys.exit()
+    else:
+        print("API key found.")
+        return API_KEY
+
+
+# endregion API
