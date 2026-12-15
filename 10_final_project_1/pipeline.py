@@ -66,5 +66,4 @@ def export_csv(rows, filename="countries.csv"):
       writer.writerows(rows)
     print(f"Saved {len(rows)} rows to {filename}")
   except OSError:
-    print("Could not write
-    CSV file.")
+    print("Could not write CSV file.")
