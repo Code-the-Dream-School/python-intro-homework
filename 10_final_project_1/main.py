@@ -72,6 +72,6 @@ def main():
       print("Invalid option. Enter 1, 2, 3, or 4.")
 
 
-if __name__ == "__
-      main__":
+if __name__ == "__main__":
   main()
+  
