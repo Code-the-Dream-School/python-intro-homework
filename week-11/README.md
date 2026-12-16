@@ -40,3 +40,6 @@ Population is converted to an integer. Invalid or negative population values are
 
 The cleaned data is exported to:
 cleaned_countries.csv
+
+Video Demo
+https://www.loom.com/share/135c9141f1cb432dae76793a650b948e
