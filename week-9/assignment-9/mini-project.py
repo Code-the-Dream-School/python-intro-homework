@@ -17,7 +17,7 @@ def load_countries():
 
     try:
         response = requests.get(url, headers=headers)
-    except requests.exception.RequestException:
+    except requests.exceptions.RequestException:
         print("Error: Could not reach the server. Check your connection and try again.")
         exit()
 
@@ -37,7 +37,7 @@ def load_countries():
 
         country = {
             "name": item["names"].get("common", "N/A"),
-            "captial": capital,
+            "capital": capital,
             "region": item.get("region", "N/A"),
             "population": item.get("population", 0),
         }
