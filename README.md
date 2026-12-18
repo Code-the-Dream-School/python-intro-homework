@@ -2,6 +2,9 @@
 
 This is your homework repository for the Python Intro course. Each week you'll add your assignment here alongside starter data files provided by the course.
 
+> [!Note]
+> Your final project has its own repository. You can access and fork it [here](https://github.com/Code-the-Dream-School/python-intro-final-project). AIRHub will not approve final projects submitted in this homework repository.
+
 ## Repository Structure
 
 ```
